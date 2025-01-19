@@ -9,7 +9,7 @@ interface TitleBlock {
     hasOverline: boolean;
 }
 
-function correctHeaders() {
+async function correctHeaders() {
     try {
         const editor = vscode.window.activeTextEditor;
         if (!editor) {
@@ -66,13 +66,16 @@ function correctHeaders() {
             }
         }
 
-        vscode.workspace.applyEdit(edit).then(() => {
+        const success = await vscode.workspace.applyEdit(edit);
+        if (success) {
             vscode.window.showInformationMessage('Headers corrected successfully');
-        });
+        }
+        return success; // Return the result
     } catch (error) {
         console.error('Error in correctHeaders:', error);
         const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred';
         vscode.window.showErrorMessage('Error correcting headers: ' + errorMessage);
+        return false;
     }
 }
 
@@ -160,7 +163,7 @@ export async function activate(context: vscode.ExtensionContext) {
 
         const disposable = vscode.commands.registerCommand(
             'rst-title.correctHeaders', 
-            correctHeaders
+            async () => await correctHeaders()
         );
 
         context.subscriptions.push(disposable);
