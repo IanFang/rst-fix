@@ -1,7 +1,7 @@
 {
-  "name": "rst-title",
-  "displayName": "rst-title",
-  "description": "Extension to correct bad titles in restructuredtext source code",
+  "name": "rst-fix",
+  "displayName": "rst-fix",
+  "description": "Extension to fix common formatting issues in restructuredtext files",
   "version": "0.0.1",
   "engines": {
     "vscode": "^1.96.0"
@@ -12,17 +12,31 @@
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
-    "commands": [{
-      "command": "rst-title.correctHeaders",
-      "title": "Correct RST Headers",
-      "category": "RST"
-    }],
+    "commands": [
+      {
+        "command": "rst-fix.correctHeaders",
+        "title": "Fix RST Headers",
+        "category": "RST"
+      },
+      {
+        "command": "rst-fix.correctBulletSpacing",
+        "title": "Fix RST Bullet Spacing",
+        "category": "RST"
+      }
+    ],
     "menus": {
-      "editor/context": [{
-        "when": "resourceLangID == restructuredtext",
-        "command": "rst-title.correctHeaders",
-        "group": "1_modification"
-      }]
+      "editor/context": [
+        {
+          "when": "resourceLangID == restructuredtext",
+          "command": "rst-fix.correctHeaders",
+          "group": "1_modification"
+        },
+        {
+          "when": "resourceLangID == restructuredtext",
+          "command": "rst-fix.correctBulletSpacing",
+          "group": "1_modification"
+        }
+      ]
     }
   },
   "scripts": {
