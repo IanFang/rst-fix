@@ -183,11 +183,28 @@ async function correctBulletSpacing() {
             const line = lines[i];
             const trimmedLine = line.trimStart();
             const indentLevel = line.length - trimmedLine.length;
-            const isBulletPoint = /^[-+*]\s/.test(trimmedLine);
+            const isUnorderedList = /^[-+*]\s/.test(trimmedLine);
+            const isOrderedList = /^\d+\.\s/.test(trimmedLine);
 
-            if (isBulletPoint) {
+            if (isUnorderedList || isOrderedList) {
+                const currentIsUnordered = isUnorderedList;
+                let prevLineWasOrdered = false;
+
+                // Check the previous non-empty line to see if it was an ordered list item
+                if (i > 0) {
+                    for (let j = i - 1; j >= 0; j--) {
+                        const prevLine = lines[j].trim();
+                        if (prevLine) {  // Found the previous non-empty line
+                            prevLineWasOrdered = /^\d+\.\s/.test(prevLine);
+                            break;
+                        }
+                    }
+                }
+
                 // If this is a bullet point with different indentation than previous
-                if (prevLineWasBullet && indentLevel !== prevIndentLevel) {
+                // OR if this is an unordered list item nested under an ordered list item
+                if ((prevLineWasBullet && indentLevel !== prevIndentLevel) ||
+                    (currentIsUnordered && prevLineWasOrdered && indentLevel > prevIndentLevel)) {
                     // Check if there's no empty line before this bullet
                     if (i > 0 && lines[i - 1].trim() !== '') {
                         // Insert empty line before bullet point
@@ -197,7 +214,11 @@ async function correctBulletSpacing() {
                 prevIndentLevel = indentLevel;
                 prevLineWasBullet = true;
             } else {
-                prevLineWasBullet = false;
+                // Only reset if the line isn't empty
+                if (trimmedLine) {
+                    prevLineWasBullet = false;
+                    prevIndentLevel = -1;
+                }
             }
         }
 
