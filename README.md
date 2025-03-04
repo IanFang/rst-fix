@@ -101,24 +101,9 @@ Save this as `test.rst` and try both commands:
 No known issues at this time. If you encounter any problems, please report them
 on our issue tracker.
 
-## Release Notes
+## Release Information
 
-### 0.0.2
-
-* Project renamed from rst-title to rst-fix to better reflect broader
-  functionality
-* Added new bullet point spacing correction feature that adds blank lines
-  between different indentation levels
-* Updated context menu and command palette with new commands
-
-### 0.0.1
-
-* Initial release
-* Basic header correction functionality
-* Context menu integration for RST files
-* Command palette support
-
----
+For a detailed list of changes and version history, please see our [CHANGELOG.md](CHANGELOG.md).
 
 ## Development
 

@@ -2,7 +2,7 @@
   "name": "rst-fix",
   "displayName": "rst-fix",
   "description": "Extension to fix common formatting issues in restructuredtext files",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "engines": {
     "vscode": "^1.96.0"
   },
