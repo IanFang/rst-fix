@@ -2,9 +2,21 @@
 
 All notable changes to the "rst-fix" extension will be documented in this file.
 
-Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how to structure this file.
+Format based on [Keep a Changelog](http://keepachangelog.com/).
 
-## [Unreleased]
+## [1.0.0] - 2025-04-16
+
+### Added
+- Published to VS Code Marketplace
+- Support for VS Code versions 1.96.0 and above
+- MIT License
+- Comprehensive documentation and examples
+- Project metadata and marketplace presence
+
+### Changed
+- Improved error handling and user feedback
+- Enhanced README with installation and usage instructions
+- Updated package.json with complete marketplace metadata
 
 ## [0.0.2] - 2025-03-01
 

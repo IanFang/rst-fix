@@ -1,14 +1,32 @@
 {
   "name": "rst-fix",
-  "displayName": "rst-fix",
-  "description": "Extension to fix common formatting issues in restructuredtext files",
-  "version": "0.0.2",
+  "displayName": "RST Fix",
+  "description": "Extension to fix common formatting issues in ReStructuredText (RST) files",
+  "version": "1.0.0",
+  "publisher": "xfang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xfang/rst-fix-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/xfang/rst-fix-vscode/issues"
+  },
   "engines": {
     "vscode": "^1.96.0"
   },
   "categories": [
+    "Formatters",
     "Other"
   ],
+  "keywords": [
+    "rst",
+    "restructuredtext",
+    "formatting",
+    "headers",
+    "bullets"
+  ],
+  "icon": "images/icon.png",
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {

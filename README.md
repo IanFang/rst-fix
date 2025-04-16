@@ -1,8 +1,27 @@
 # RST Fix
 
+[![Version](https://img.shields.io/visual-studio-marketplace/v/xfang.rst-fix)](https://marketplace.visualstudio.com/items?itemName=xfang.rst-fix)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/xfang.rst-fix)](https://marketplace.visualstudio.com/items?itemName=xfang.rst-fix)
+[![Build Status](https://github.com/xfang/rst-fix-vscode/actions/workflows/build.yml/badge.svg)](https://github.com/xfang/rst-fix-vscode/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A Visual Studio Code extension that helps correct common formatting issues in
 ReStructuredText (RST) documents. This extension provides tools to
 automatically fix header formatting and bullet point spacing.
+
+## Installation
+
+You can install this extension through the [Visual Studio Code Marketplace](https://marketplace.visualstudio.com/items?itemName=xfang.rst-fix):
+
+1. Open VS Code
+2. Open Quick Open (Ctrl+P / Cmd+P)
+3. Run: `ext install xfang.rst-fix`
+
+Or install through the Extensions view:
+
+1. Click Extensions icon in the Activity Bar
+2. Search for "RST Fix"
+3. Click Install
 
 ## Features
 
