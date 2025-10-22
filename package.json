@@ -2,7 +2,7 @@
   "name": "rst-fix",
   "displayName": "RST Fix",
   "description": "Extension to fix common formatting issues in ReStructuredText (RST) files",
-  "version": "1.0.0",
+  "version": "0.0.3",
   "publisher": "xfang",
   "license": "MIT",
   "repository": {
