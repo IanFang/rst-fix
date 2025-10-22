@@ -55,6 +55,31 @@
           "group": "1_modification"
         }
       ]
+    },
+    "configuration": {
+      "title": "RST Fix",
+      "properties": {
+        "rstFix.allowedAdornmentCharacters": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1
+          },
+          "default": [
+            "-",
+            "*",
+            "=",
+            "#"
+          ],
+          "description": "Characters the header fixer treats as valid adornments when resizing overlines and underlines."
+        },
+        "rstFix.ensureBlankLineBetweenIndentLevels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert a blank line automatically when list indentation changes to satisfy reStructuredText spacing rules."
+        }
+      }
     }
   },
   "scripts": {
